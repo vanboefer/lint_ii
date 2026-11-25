@@ -16,7 +16,7 @@ exclude = [
 
 [project]
 name = "lint_ii"
-version = "0.1.4"
+version = "0.1.5"
 description = "LiNT-II is a readability assessment tool for Dutch."
 authors = [
     {name = "Jenia Kim"}
@@ -32,6 +32,7 @@ dependencies = [
     "numpy>=1.25.0,<2.0; python_version<'3.12'",
     "pyarrow>=21.0,<25.0",
     "mistune>=3.1,<3.3",
+    "click>=8.0",
     "pip",
 ]
 

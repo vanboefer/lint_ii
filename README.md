@@ -24,6 +24,8 @@
 6. [Changelog (releases)](#changelog)
 7. [References and Credits](#references-and-credits)
 
+> ⚠️ **Licensing:** LiNT-II code is licensed under EUPL-1.2, but the bundled linguistic data (SUBTLEX-NL, noun list) is **not licensed for commercial use**. See [Data and Licensing](#data-and-licensing).
+
 ## Introduction
 
 **LiNT-II** is a readability assessment tool for Dutch. The library:
@@ -37,8 +39,6 @@
 - The **coefficients** (weights) used in the formula. Since the features are calculated differently, [a new linear regression model was fitted on the original reading comprehension data from LiNT](./regression_data_and_results). This resulted in new coefficients. The performance of the LiNT-II model is the same as the original LiNT: **adjusted R<sup>2</sup> = 0.74**, meaning that the model explains 74% of the variance in the comprehension data.
 
 For detailed information, please refer to [What is LiNT-II?](#what-is-lint-ii) and [LiNT-II documentation](https://vanboefer.github.io/lint_ii/).
-
-> ⚠️ **Licensing:** LiNT-II code is licensed under EUPL-1.2, but the bundled linguistic data (SUBTLEX-NL, noun list) is **not licensed for commercial use**. See [Data and Licensing](#data-and-licensing).
 
 ## Installation
 
@@ -295,6 +295,9 @@ LiNT-II score uses both word frequency and proportion of concrete nouns, and the
 
 ## Changelog
 
+#### New in 0.1.5
+- Added `click` as an explicit dependency. On Python 3.11, spaCy 3.7 declares only `typer`, and typer ≥0.13 moved `click` behind `typer-slim[standard]`, so `python -m spacy download` failed on a fresh install.
+
 #### New in 0.1.4
 - Clarified licensing of bundled data (SUBTLEX-NL, RBN-based noun list); no functional changes.
 
@@ -323,7 +326,7 @@ If you use this library, please cite as follows:
   title = {{LiNT-II: readability assessment for Dutch}},
   year = {2025},
   url = {https://github.com/vanboefer/lint_ii},
-  version = {0.1.4},
+  version = {0.1.5},
   note = {Python package}
 }
 ```
