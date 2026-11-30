@@ -24,7 +24,7 @@
 6. [Changelog (releases)](#changelog)
 7. [References and Credits](#references-and-credits)
 
-> ⚠️ **Licensing:** LiNT-II code is licensed under EUPL-1.2, but the bundled linguistic data (SUBTLEX-NL, noun list) is **not licensed for commercial use**. See [Data and Licensing](#data-and-licensing).
+> ⚠️ **Licensing:** LiNT-II code is licensed under EUPL-1.2, but the bundled word frequencies (SUBTLEX-NL) are **not licensed for commercial use**. See [Data and Licensing](#data-and-licensing).
 
 ## Introduction
 
@@ -81,13 +81,13 @@ You can see the score and difficulty level for the whole document and/or per sen
 
 ```python
 >>> analysis.lint.score
-48.21821023715232
+48.236962955402184
 
 >>> analysis.lint.level
 3
 
 >>> analysis.lint_scores_per_sentence
-[18.488663741182307, 54.29401862227567, 63.24784032931867]
+[18.40650438009672, 54.32734261186067, 63.166720456739284]
 ```
 
 ### Get linguistic features
@@ -140,16 +140,16 @@ dict_keys(['document_stats', 'sentence_stats', 'contextually_new_words'])
 ```python
 >>> detailed_analysis['document_stats']
 {'sentence_count': 3,
- 'document_lint_score': 48.21821023715232,
+ 'document_lint_score': 48.236962955402184,
  'document_difficulty_level': 3,
- 'min_lint_score': 18.488663741182307,
- 'max_lint_score': 63.24784032931867}
+ 'min_lint_score': 18.40650438009672,
+ 'max_lint_score': 63.166720456739284}
  ```
 
  ```python
 >>> detailed_analysis['sentence_stats'][0]
 {'text': 'De Oudegracht is het sfeervolle hart van de stad.',
- 'score': 18.488663741182307,
+ 'score': 18.40650438009672,
  'level': 1,
  'mean_log_word_frequency': 5.364349123825101,
  'top_n_least_freq_words': [('hart', 5.293120582960477),
@@ -221,11 +221,11 @@ The readability score is calculated based on the following formula:
 LiNT-II score = 
 
   100 - (
-      - 4.30
-      + (17.31 * word frequency)
+      - 3.95
+      + (17.38 * word frequency)
       - (1.62  * syntactic dependency length)
-      - (2.54  * content words per clause)
-      + (15.95 * proportion concrete nouns)
+      - (2.62  * content words per clause)
+      + (15.33 * proportion concrete nouns)
   )
 ```
 
@@ -264,36 +264,24 @@ The feature **contextually new words** is available on the `ReadabilityAnalysis`
 
 ## Data and Licensing
 
-LiNT-II **code** is licensed under the [EUPL-1.2](LICENSE).
+LiNT-II **code** is licensed under the [EUPL-1.2](LICENSE). The bundled **linguistic data files** have their own licences:
 
-The package also contains **linguistic data files based on third-party resources**. These files are **not covered by the EUPL** and are subject to their own terms, which **do not allow commercial use** without permission from the rights holders.
+| Data | Files | Licence |
+| --- | --- | --- |
+| Word frequencies (SUBTLEX-NL) | `subtlex_wordfreq.parquet` | CC BY-NC-SA 4.0 (non-commercial) |
+| Noun list | `nouns_sem_types_*.parquet` | CC BY-SA 4.0 |
+| Other data | `manner_adverbs_*.parquet`, `measurement_units.parquet`, `subtlex_wordfreq_skiplist.parquet` | EUPL-1.2 |
 
-| Data | Files | Source | Terms |
-| --- | --- | --- | --- |
-| Word frequencies | `subtlex_wordfreq.parquet` | SUBTLEX-NL | CC BY-NC-SA 4.0 |
-| Noun list (semantic types) | `nouns_sem_types_*.parquet` | Partly based on the Referentiebestand Nederlands (RBN) | See below |
-| Other data | `manner_adverbs_*.parquet`, `measurement_units.parquet`, `subtlex_wordfreq_skiplist.parquet` | LiNT-II authors | EUPL-1.2 |
+**Commercial use:** the LiNT-II score depends on the SUBTLEX-NL word frequencies, which are licensed for non-commercial use only. LiNT-II therefore cannot be used for commercial purposes without permission from the SUBTLEX-NL authors.
 
-### SUBTLEX-NL
-
-The word frequencies are derived from SUBTLEX-NL (Keuleers, Brysbaert & New, 2010), licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). These files are distributed under the same licence. Commercial use requires permission from the SUBTLEX-NL authors (Marc Brysbaert, Ghent University).
-
-> Keuleers, E., Brysbaert, M., & New, B. (2010). SUBTLEX-NL: A new measure for Dutch word frequency based on film subtitles. *Behavior Research Methods, 42*(3), 643–650. https://doi.org/10.3758/BRM.42.3.643
-
-### Noun list
-
-The noun list contains 92,757 nouns with their semantic type. It was originally based on the
-Referentiebestand Nederlands (RBN), and has since been substantially extended and revised by the LiNT authors: 38,477 nouns also occur in the RBN, of which 23,240 have the same semantic type as in the RBN.
-
-The RBN is made available by the Instituut voor de Nederlandse Taal (INT) under a non-commercial licence. We are in contact with the INT about the terms for distributing this list. **Do not use the noun list for commercial purposes**; for commercial use, please contact the [INT](https://ivdnt.org).
-
-> Referentiebestand Nederlands - RBN (Version 2.0.1) (2014) [Data set]. Available at the Dutch Language Institute: http://hdl.handle.net/10032/tm-a2-n2
-
-### Commercial use
-
-LiNT-II score uses both word frequency and proportion of concrete nouns, and the formula's coefficients were fitted on these specific data files. Replacing the files changes the scores. **LiNT-II can therefore currently not be used for commercial purposes without permission from both rights holders.**
+For sources, attribution and full licence details, see [`DATA_LICENSES.md`](./src/lint_ii/linguistic_data/data/DATA_LICENSES.md).
 
 ## Changelog
+
+#### New in 0.2.0
+- New version of the noun list, licensed under CC BY-SA 4.0: it no longer depends on the RBN, and some errors were corrected. See [Data and Licensing](#data-and-licensing).
+- New coefficients, fitted with the new noun list; see [here](./regression_data_and_results). Scores differ slightly from version 0.1.5.
+- The previous noun lists were removed from the package.
 
 #### New in 0.1.5
 - Added `click` as an explicit dependency. On Python 3.11, spaCy 3.7 declares only `typer`, and typer ≥0.13 moved `click` behind `typer-slim[standard]`, so `python -m spacy download` failed on a fresh install.
@@ -326,7 +314,7 @@ If you use this library, please cite as follows:
   title = {{LiNT-II: readability assessment for Dutch}},
   year = {2025},
   url = {https://github.com/vanboefer/lint_ii},
-  version = {0.1.5},
+  version = {0.2.0},
   note = {Python package}
 }
 ```
