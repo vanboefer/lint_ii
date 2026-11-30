@@ -147,7 +147,7 @@ class SentenceAnalysis:
     geremde gemoed prijsgeven aan een onnozel stuk lijntjespapier."
     >>> analysis = SentenceAnalysis.from_text(text)
     >>> analysis.lint.score
-    75.48046469213625
+    75.88889495044242
     >>> analysis.lint.level
     4
     >>> analysis.max_sdl

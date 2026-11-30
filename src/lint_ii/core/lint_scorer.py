@@ -31,10 +31,10 @@ class LintScorer:
     -----------------------
     COEFFICIENTS : dict[str, float]
         Regression coefficients for the LiNT-II formula:
-        - constant: Intercept term
-        - freq_log: Weight for mean log word frequency
-        - max_sdl: Weight for maximum syntactic dependency length
-        - content_words_per_clause: Weight for content words per clause
+        - const: Intercept term
+        - mean_log_word_freq: Weight for mean log word frequency
+        - mean_max_sdl: Weight for maximum syntactic dependency length
+        - mean_content_words: Weight for content words per clause
         - proportion_concrete: Weight for proportion of concrete nouns
     score : float | None
         LiNT-II score readability score (0-100). Higher scores indicate more difficult, less readable text. Scores are clamped to the [0, 100] range.
@@ -82,7 +82,7 @@ class LintScorer:
     ...     proportion_concrete = 0.6
     ... )
     >>> lint_ii.score
-    21.010140322363895
+    21.040467566387534
     >>> lint_ii.level
     1
 
