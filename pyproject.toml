@@ -16,13 +16,13 @@ exclude = [
 
 [project]
 name = "lint_ii"
-version = "0.1.5"
+version = "0.2.0"
 description = "LiNT-II is a readability assessment tool for Dutch."
 authors = [
     {name = "Jenia Kim"}
 ]
-license = "EUPL-1.2 AND CC-BY-NC-SA-4.0 AND LicenseRef-RBN-derived"
-license-files = ["LICENSE", "src/lint_ii/linguistic_data/data/DATA_LICENSES.md"]
+license = "EUPL-1.2 AND CC-BY-NC-SA-4.0 AND CC-BY-SA-4.0"
+license-files = ["LICENSE", "src/lint_ii/linguistic_data/data/DATA_LICENSES.md", "src/lint_ii/linguistic_data/data/LICENSE_OpenTaal.txt"]
 keywords = ["readability", "dutch", "nlp"]
 readme = "README.md"
 requires-python = ">=3.11,<3.14"

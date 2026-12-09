@@ -31,18 +31,18 @@ class LintScorer:
     -----------------------
     COEFFICIENTS : dict[str, float]
         Regression coefficients for the LiNT-II formula:
-        - constant: Intercept term
-        - freq_log: Weight for mean log word frequency
-        - max_sdl: Weight for maximum syntactic dependency length
-        - content_words_per_clause: Weight for content words per clause
+        - const: Intercept term
+        - mean_log_word_freq: Weight for mean log word frequency
+        - mean_max_sdl: Weight for maximum syntactic dependency length
+        - mean_content_words: Weight for content words per clause
         - proportion_concrete: Weight for proportion of concrete nouns
     score : float | None
         LiNT-II score readability score (0-100). Higher scores indicate more difficult, less readable text. Scores are clamped to the [0, 100] range.
         Returns None if the guardrail requirements are not met, i.e. if one of the four feature values is None.
     level : int | None
         LiNT-II difficulty level, from 1 (easiest) to 4 (most difficult):
-            - Level 1 [0-34): Easy text, 14% of adults struggle to understand
-            - Level 2 [34-46): Moderate text, 29% of adults struggle to understand
+            - Level 1 [0-33): Easy text, 14% of adults struggle to understand
+            - Level 2 [33-46): Moderate text, 28% of adults struggle to understand
             - Level 3 [46-58): Difficult text, 53% of adults struggle to understand
             - Level 4 [58-100]: Very difficult text, 78% of adults struggle
     Notes
@@ -66,8 +66,8 @@ class LintScorer:
     ========  =========  =======================================
     Level     Range      Adults Struggling to Understand
     ========  =========  =======================================
-    1 (easy)  [0-34)     14%
-    2         [34-46)    29%
+    1 (easy)  [0-33)     14%
+    2         [33-46)    28%
     3         [46-58)    53%
     4 (hard)  [58-100]   78%
     ========  =========  =======================================
@@ -82,7 +82,7 @@ class LintScorer:
     ...     proportion_concrete = 0.6
     ... )
     >>> lint_ii.score
-    21.010140322363895
+    21.040467566387534
     >>> lint_ii.level
     1
 
@@ -180,7 +180,7 @@ class LintScorer:
             - Level 3 [46-58): Difficult text, 53% of adults struggle to understand
             - Level 4 [58-100]: Very difficult text, 78% of adults struggle
         """
-        if self.score < 34: # type: ignore
+        if self.score < 33: # type: ignore
             level = 1
         elif self.score < 46: # type: ignore
             level = 2

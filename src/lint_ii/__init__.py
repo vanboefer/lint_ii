@@ -29,11 +29,11 @@ Loading Dutch language model from spaCy... ✓ nl_core_news_lg
 
 ```python
 >>> ra.lint.score
-48.21821023715232
+48.236962955402184
 >>> ra.lint.level
 3
 >>> ra.lint_scores_per_sentence
-[18.488663741182307, 54.29401862227567, 63.24784032931867]
+[18.40650438009672, 54.32734261186067, 63.166720456739284]
 ```
 
 ## Get detailed analysis
@@ -44,13 +44,13 @@ Loading Dutch language model from spaCy... ✓ nl_core_news_lg
 dict_keys(['document_stats', 'sentence_stats', 'contextually_new_words'])
 >>> detailed_analysis['document_stats']
 {'sentence_count': 3,
- 'document_lint_score': 48.21821023715232,
+ 'document_lint_score': 48.236962955402184,
  'document_difficulty_level': 3,
- 'min_lint_score': 18.488663741182307,
- 'max_lint_score': 63.24784032931867}
+ 'min_lint_score': 18.40650438009672,
+ 'max_lint_score': 63.166720456739284}
 >>> detailed_analysis['sentence_stats'][0]
 {'text': 'De Oudegracht is het sfeervolle hart van de stad.',
- 'score': 18.488663741182307,
+ 'score': 18.40650438009672,
  'level': 1,
  'mean_log_word_frequency': 5.364349123825101,
  'top_n_least_freq_words': [('hart', 5.293120582960477),

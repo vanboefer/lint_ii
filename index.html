@@ -198,7 +198,7 @@
     <h4>Choice of corpus</h4>
     <p>LiNT-II calculates word frequencies from <a href="https://github.com/vanboefer/lint_ii/blob/main/src/lint_ii/linguistic_data/data/subtlex_wordfreq.parquet">SUBTLEX-NL</a> (<a href="https://link.springer.com/article/10.3758/brm.42.3.643">Keuleers et al. 2010</a>): a corpus of Dutch subtitles, which contains about 40 million words. This corpus was chosen for the original LiNT after elaborate analysis and consideration; for details, please refer to the <a href="https://raw.githubusercontent.com/CentreForDigitalHumanities/tscan/master/docs/tscanhandleiding.pdf">T-Scan manual</a> and <a href="https://lint.hum.uu.nl/assets/pander-maat-en-dekker-2016.pdf">Pander Maat &amp; Dekker 2016</a>.</p>
     <blockquote>
-    <p>During the development of LiNT-II, we also experimented with using frequencies from <a href="https://github.com/rspeer/wordfreq">wordfreq</a> instead of SUBTLEX-NL. The <a href="https://github.com/rspeer/wordfreq">wordfreq</a> corpus is a lot bigger and contains multiple genres:  subtitles (SUBTLEX-NL, OpenSubtitles), Wikipedia, news (NewsCrawl, GlobalVoices), web text (OSCAR), social media (Twitter). However, <a href="https://github.com/rspeer/wordfreq">wordfreq</a> frequencies gave lower results when <a href="#formula-scores-and-difficulty-levels">fitting the model</a> on comprehension data. This suggests that SUBTLEX-NL might be a better approximation of spoken language than a bigger corpus that contains a lot of written language like news and Wikipedia.</p>
+    <p>During the development of LiNT-II, we also experimented with using frequencies from <a href="https://github.com/rspeer/wordfreq">wordfreq</a> instead of SUBTLEX-NL. Unlike SUBTLEX-NL, <a href="https://github.com/rspeer/wordfreq">wordfreq</a> is not a single corpus, but combines word frequencies from multiple sources and genres; for Dutch, these are subtitles (OpenSubtitles and SUBTLEX-NL), Wikipedia, news, web text and Twitter. However, <a href="https://github.com/rspeer/wordfreq">wordfreq</a> frequencies gave lower results when <a href="#formula-scores-and-difficulty-levels">fitting the model</a> on comprehension data (adjusted \( R^2 = 0.70 \) instead of \( R^2 = 0.74 \)). Since <a href="https://github.com/rspeer/wordfreq">wordfreq</a> includes subtitles but dilutes them with other genres, this suggests that SUBTLEX-NL is a better approximation of spoken language.</p>
     </blockquote>
     <p>It is important to note that any corpus captures language use only partially. Since the SUBTLEX-NL corpus is based on Dutch subtitles for English-speaking shows, some words that are common in a Dutch-speaking context might be less frequent there (e.g., <em>fietser</em> &quot;cyclist&quot;). In addition, the shows are from the years 2000-2010; new words from the last 15 years (<em>Instagram</em>, <em>covid</em>) are not in the corpus. Additional corrections were applied to address some of these issues, as described <a href="#corrections-and-exceptions">below</a>.</p>
     <h4>What do the values mean?</h4>
@@ -213,7 +213,7 @@
     <p>The corrections and exceptions applied in LiNT-II are the same ones as in the original LiNT.</p>
     <ul>
         <li>We calculate word frequencies only for <a href="#definitions">content words</a>, since function words are generally frequent (for example, <em>dat</em>: 7.34, <em>de</em>: 7.38, <em>en</em>: 7.14) and do not contribute to the difficulty of the text. From the content words, we exclude proper nouns (names of people, places, etc.) since their frequency cannot be reliably linked to the difficulty of the text.</li>
-        <li>For transparent compounds (e.g., <em>duwboot</em> &quot;towboat&quot;), we use the frequency of the base word (<em>boot</em> &quot;boat&quot;), rather than the frequency of the compound as a whole. Previous research shows that this provides a better estimate of word difficulty; for more details, see <a href="https://lint.hum.uu.nl/assets/pander-maat-en-dekker-2016.pdf">Pander Maat &amp; Dekker 2016</a>. The compounds and their base words are identified based on a manually-annotated <a href="https://github.com/vanboefer/lint_ii/blob/main/src/lint_ii/linguistic_data/data/nouns_sem_types_20260420.parquet">list</a>. The list contains 123,307 compounds: 63,316 singular forms and 59,991 plural forms; for the plural forms, the base word is given in singular (for example, the base word of both <em>integriteitstoets</em> &quot;integrity test&quot; and <em>integriteitstoetsen</em> &quot;integrity tests&quot; is <em>toets</em> &quot;test&quot;).</li>
+        <li>For transparent compounds (e.g., <em>duwboot</em> &quot;towboat&quot;), we use the frequency of the base word (<em>boot</em> &quot;boat&quot;), rather than the frequency of the compound as a whole. Previous research shows that this provides a better estimate of word difficulty; for more details, see <a href="https://lint.hum.uu.nl/assets/pander-maat-en-dekker-2016.pdf">Pander Maat &amp; Dekker 2016</a>. The compounds and their base words are identified based on a manually-annotated <a href="https://github.com/vanboefer/lint_ii/blob/main/src/lint_ii/linguistic_data/data/nouns_sem_types_20261129.parquet">list</a>. The list contains 123,182 compounds: 63,297 singular forms and 59,885 plural forms; for the plural forms, the base word is given in singular (for example, the base word of both <em>integriteitstoets</em> &quot;integrity test&quot; and <em>integriteitstoetsen</em> &quot;integrity tests&quot; is <em>toets</em> &quot;test&quot;).</li>
         <li>As mentioned above, some words that are missing or infrequent in the SUBTLEX-NL corpus are actually pretty common in the spoken language. This includes new words that entered the Dutch language after 2010 (e.g., <em>appen</em> &quot;to send a message on WhatsApp&quot;), and words that are common in a Dutch-speaking context but might be not common in English-speaking TV shows (e.g., <em>knutselen</em> &quot;to craft&quot;, <em>fietser</em> &quot;cyclist&quot;). To address the most obvious discrepancies of this sort, the makers of the original LiNT manually created a list of words that should be skipped when calculating frequencies. So instead of incorrectly getting a low frequency, these words don't get any frequency value at all, and so do not mistakenly affect the difficulty score. For more details on how this was done, see the <a href="https://raw.githubusercontent.com/CentreForDigitalHumanities/tscan/master/docs/tscanhandleiding.pdf">T-Scan manual</a>. The list can be found <a href="https://github.com/vanboefer/lint_ii/blob/main/src/lint_ii/linguistic_data/data/subtlex_wordfreq_skiplist.parquet">here</a>.</li>
     </ul>
     <h3>Syntactic Dependency Length (SDL)</h3>
@@ -243,18 +243,18 @@
     <h4>Why concrete and abstract nouns?</h4>
     <p>Concrete nouns refer to specific, tangible items that can be perceived through the senses, like &quot;apple&quot; or &quot;car&quot;. Abstract nouns, on the other hand, represent general ideas or concepts that cannot be physically touched, such as &quot;freedom&quot; or &quot;happiness&quot;. Research suggests that a more concrete text is easier to understand; for example, adding examples helps understanding because examples make ideas more specific and concrete.</p>
     <h4>LiNT-II noun list</h4>
-    <p>The <a href="https://github.com/vanboefer/lint_ii/blob/main/src/lint_ii/linguistic_data/data/nouns_sem_types_20260420.parquet">noun list</a> was created for the original LiNT and further revised and updated for LiNT-II. The original annotation work was done by Henk Pander Maat, Nick Dekker and N. van Houten; the revisions and additions for LiNT-II were done by Henk Pander Maat.</p>
-    <p>The list contains 164,671 nouns, annotated for their semantic type (e.g., &quot;human&quot;, &quot;place&quot;) and semantic class (&quot;abstract&quot;, &quot;concrete&quot;, &quot;undefined&quot;); the full annotation scheme is described <a href="#semantic-types-annotation">below</a>. The annotations are based on an existing lexicon -- <a href="https://taalmaterialen.ivdnt.org/download/tstc-referentiebestand-nederlands/">Referentiebestand Nederlands (Martin &amp; Maks 2005)</a> -- which was expanded and revised. For more information about how the original list was created, see the <a href="https://raw.githubusercontent.com/CentreForDigitalHumanities/tscan/master/docs/tscanhandleiding.pdf">T-Scan manual</a>.</p>
+    <p>The <a href="https://github.com/vanboefer/lint_ii/blob/main/src/lint_ii/linguistic_data/data/nouns_sem_types_20261129.parquet">noun list</a> was created for the original LiNT and further revised and updated for LiNT-II. The original annotation work was done by Henk Pander Maat, Nick Dekker and N. van Houten; the revisions and additions for LiNT-II were done by Henk Pander Maat. In 2026, the list was revised by Jenia Kim so that it can be distributed under an open licence (CC BY-SA 4.0): entries that depended only on the Referentiebestand Nederlands were replaced with data from open resources (Open Dutch WordNet, OpenTaal, Wiktionary) or re-annotated. The re-annotation was done with the help of an LLM (Claude), on the basis of the open resources, and reviewed by Jenia Kim; formatting errors and incorrect plural forms were corrected as well.</p>
+    <p>The list contains 164,294 nouns, annotated for their semantic type (e.g., &quot;human&quot;, &quot;place&quot;) and semantic class (&quot;abstract&quot;, &quot;concrete&quot;, &quot;undefined&quot;); the full annotation scheme is described <a href="#semantic-types-annotation">below</a>. The annotations were originally based on an existing lexicon -- <a href="https://taalmaterialen.ivdnt.org/download/tstc-referentiebestand-nederlands/">Referentiebestand Nederlands (Martin &amp; Maks 2005)</a> -- which was expanded and revised. For more information about how the original list was created, see the <a href="https://raw.githubusercontent.com/CentreForDigitalHumanities/tscan/master/docs/tscanhandleiding.pdf">T-Scan manual</a>. The current version of the list is licensed under CC BY-SA 4.0; for its sources and attribution, see <a href="https://github.com/vanboefer/lint_ii/blob/main/src/lint_ii/linguistic_data/data/DATA_LICENSES.md">DATA_LICENSES.md</a>.</p>
     <p>Descriptive statistics of the LiNT-II noun list:</p>
     <ul>
-        <li>The list contains 164,671 nouns in total.</li>
-        <li>The list contains both the <strong>singular</strong> and the <strong>plural</strong> forms of the nouns, unlike the original list, which contained singular forms only. The plural forms were added to improve the coverage, since plurals are not always correctly lemmatized by the <a href="https://spacy.io/models/nl#nl_core_news_lg">spaCy model</a>. There are 85,888 singular forms and 78,783 plural forms in the list.</li>
-        <li>123,307 nouns in the list are compounds (e.g., <em>duwboot</em> &quot;towboat&quot;). For compounds, the base word (<em>boot</em> &quot;boat&quot;) and the modifier (<em>duw</em> &quot;tow&quot;) are annotated. This information is used in the word frequency feature, as described <a href="#corrections-and-exceptions">above</a>. For plural form compounds (N=59,911), the base word is given in singular (for example, the base word of both <em>integriteitstoets</em> &quot;integrity test&quot; and <em>integriteitstoetsen</em> &quot;integrity tests&quot; is <em>toets</em> &quot;test&quot;).</li>
+        <li>The list contains 164,294 nouns in total.</li>
+        <li>The list contains both the <strong>singular</strong> and the <strong>plural</strong> forms of the nouns, unlike the original list, which contained singular forms only. The plural forms were added to improve the coverage, since plurals are not always correctly lemmatized by the <a href="https://spacy.io/models/nl#nl_core_news_lg">spaCy model</a>. There are 85,924 singular forms and 78,370 plural forms in the list.</li>
+        <li>123,182 nouns in the list are compounds (e.g., <em>duwboot</em> &quot;towboat&quot;). For compounds, the base word (<em>boot</em> &quot;boat&quot;) and the modifier (<em>duw</em> &quot;tow&quot;) are annotated. This information is used in the word frequency feature, as described <a href="#corrections-and-exceptions">above</a>. For plural form compounds (N=59,885), the base word is given in singular (for example, the base word of both <em>integriteitstoets</em> &quot;integrity test&quot; and <em>integriteitstoetsen</em> &quot;integrity tests&quot; is <em>toets</em> &quot;test&quot;).</li>
         <li>The distribution of semantic classes in the list is as follows:
             <ul>
-                <li>concrete: 84,226</li>
-                <li>abstract: 77,938</li>
-                <li>undefined: 2,507</li>
+                <li>concrete: 84,051</li>
+                <li>abstract: 77,653</li>
+                <li>undefined: 2,590</li>
             </ul>
         </li>
     </ul>
@@ -368,7 +368,7 @@
         <tbody>
             <tr>
                 <td>constant</td>
-                <td>-4.30</td>
+                <td>-3.95</td>
                 <td></td>
                 <td></td>
                 <td></td>
@@ -376,8 +376,8 @@
             </tr>
             <tr>
                 <td>word frequency</td>
-                <td>17.31</td>
-                <td>0.404</td>
+                <td>17.38</td>
+                <td>0.405</td>
                 <td>0.72</td>
                 <td>0.56</td>
                 <td>1.43</td>
@@ -392,19 +392,19 @@
             </tr>
             <tr>
                 <td>content words per clause</td>
-                <td>-2.54</td>
-                <td>-0.219</td>
+                <td>-2.62</td>
+                <td>-0.226</td>
                 <td>-0.70</td>
                 <td>-0.28</td>
-                <td>2.30</td>
+                <td>2.28</td>
             </tr>
             <tr>
                 <td>proportion concrete nouns</td>
-                <td>15.95</td>
-                <td>0.244</td>
-                <td>0.56</td>
-                <td>0.40</td>
-                <td>1.27</td>
+                <td>15.33</td>
+                <td>0.235</td>
+                <td>0.54</td>
+                <td>0.39</td>
+                <td>1.25</td>
             </tr>
         </tbody>
     </table>
@@ -419,11 +419,11 @@
 \[
 \begin{align}
 \text{LiNT-II score} = 100 - (
-    & -\text{4.30} \\
-    & + \text{17.31} \cdot \text{word frequency} \\
+    & -\text{3.95} \\
+    & + \text{17.38} \cdot \text{word frequency} \\
     & - \text{1.62} \cdot \text{syntactic dependency length} \\
-    & - \text{2.54} \cdot \text{content words per clause} \\
-    & + \text{15.95} \cdot \text{proportion concrete nouns}
+    & - \text{2.62} \cdot \text{content words per clause} \\
+    & + \text{15.33} \cdot \text{proportion concrete nouns}
 )
 \end{align}
 \]
@@ -434,19 +434,19 @@
             <tr>
                 <th style="width: 10ch;">Score</th>
                 <th>Difficulty level</th>
-                <th>Proportion of adults who have diffuculty understanding this level</th>
+                <th>Proportion of adults who have difficulty understanding this level</th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>[0-34)</td>
+                <td>[0-33)</td>
                 <td>1</td>
                 <td>14%</td>
             </tr>
             <tr>
-                <td>[34-46)</td>
+                <td>[33-46)</td>
                 <td>2</td>
-                <td>29%</td>
+                <td>28%</td>
             </tr>
             <tr>
                 <td>[46-58)</td>
@@ -469,7 +469,7 @@
         <li><code>word frequency</code> is None when (a) there are no content words in the sentence, or (b) all content words are in the <a href="https://github.com/vanboefer/lint_ii/blob/main/src/lint_ii/linguistic_data/data/subtlex_wordfreq_skiplist.parquet">&quot;skip-list&quot;</a>, as explained <a href="#corrections-and-exceptions">here</a>.</li>
         <li><code>syntactic dependency length</code> is None when the sentence consists of one word only, excluding punctuation.</li>
         <li><code>content words per clause</code> is None if there are no finite verbs in the sentence.</li>
-        <li><code>proportion concrete nouns</code> is None if there are no nouns or only 'unknown' nouns ('unknown' = not in the <a href="https://github.com/vanboefer/lint_ii/blob/main/src/lint_ii/linguistic_data/data/nouns_sem_types_20260420.parquet">&quot;noun list&quot;</a>) in the sentence.</li>
+        <li><code>proportion concrete nouns</code> is None if there are no nouns or only 'unknown' nouns ('unknown' = not in the <a href="https://github.com/vanboefer/lint_ii/blob/main/src/lint_ii/linguistic_data/data/nouns_sem_types_20261129.parquet">&quot;noun list&quot;</a>) in the sentence.</li>
     </ul>
     <p>Examples:</p>
     <table class="col-2-r col-3-r col-4-r col-5-r">
@@ -532,7 +532,7 @@
   title = {{LiNT-II: readability assessment for Dutch}},
   year = {2025},
   url = {https://github.com/vanboefer/lint_ii},
-  version = {0.1.3},
+  version = {0.2.0},
   note = {Python package}
 }
 </code></pre>
