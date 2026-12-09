@@ -16,7 +16,7 @@ exclude = [
 
 [project]
 name = "lint_ii"
-version = "0.1.5"
+version = "0.2.0"
 description = "LiNT-II is a readability assessment tool for Dutch."
 authors = [
     {name = "Jenia Kim"}
