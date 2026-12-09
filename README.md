@@ -237,8 +237,8 @@ LiNT-II scores are mapped to 4 difficulty levels. For each level, it is estimate
 
 Score | Difficulty level | Proportion of adults who have difficulty understanding this level
 --- | --- | ---
-[0-34) | 1 | 14%
-[34-46) | 2 | 29%
+[0-33) | 1 | 14%
+[33-46) | 2 | 28%
 [46-58) | 3 | 53%
 [58-100] | 4 | 78%
 
@@ -280,8 +280,9 @@ For sources, attribution and full licence details, see [`DATA_LICENSES.md`](./sr
 
 #### New in 0.2.0
 - New version of the noun list, licensed under CC BY-SA 4.0: it no longer depends on the RBN, and some errors were corrected. See [Data and Licensing](#data-and-licensing).
-- New coefficients, fitted with the new noun list; see [here](./regression_data_and_results). Scores differ slightly from version 0.1.5.
 - The previous noun lists were removed from the package.
+- New coefficients, fitted with the new noun list; see [here](./regression_data_and_results). Scores differ slightly from version 0.1.5.
+- Updated difficulty-level boundaries for the new model: Level 1 is now [0-33) and Level 2 [33-46) (were [0-34) and [34-46)); the estimated share of adults who struggle with Level 2 is now 28% (was 29%). Levels 3 and 4 are unchanged.
 
 #### New in 0.1.5
 - Added `click` as an explicit dependency. On Python 3.11, spaCy 3.7 declares only `typer`, and typer ≥0.13 moved `click` behind `typer-slim[standard]`, so `python -m spacy download` failed on a fresh install.

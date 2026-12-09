@@ -41,8 +41,8 @@ class LintScorer:
         Returns None if the guardrail requirements are not met, i.e. if one of the four feature values is None.
     level : int | None
         LiNT-II difficulty level, from 1 (easiest) to 4 (most difficult):
-            - Level 1 [0-34): Easy text, 14% of adults struggle to understand
-            - Level 2 [34-46): Moderate text, 29% of adults struggle to understand
+            - Level 1 [0-33): Easy text, 14% of adults struggle to understand
+            - Level 2 [33-46): Moderate text, 28% of adults struggle to understand
             - Level 3 [46-58): Difficult text, 53% of adults struggle to understand
             - Level 4 [58-100]: Very difficult text, 78% of adults struggle
     Notes
@@ -66,8 +66,8 @@ class LintScorer:
     ========  =========  =======================================
     Level     Range      Adults Struggling to Understand
     ========  =========  =======================================
-    1 (easy)  [0-34)     14%
-    2         [34-46)    29%
+    1 (easy)  [0-33)     14%
+    2         [33-46)    28%
     3         [46-58)    53%
     4 (hard)  [58-100]   78%
     ========  =========  =======================================
@@ -180,7 +180,7 @@ class LintScorer:
             - Level 3 [46-58): Difficult text, 53% of adults struggle to understand
             - Level 4 [58-100]: Very difficult text, 78% of adults struggle
         """
-        if self.score < 34: # type: ignore
+        if self.score < 33: # type: ignore
             level = 1
         elif self.score < 46: # type: ignore
             level = 2
